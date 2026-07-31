@@ -39,7 +39,7 @@ pub fn quote_neutral(depth: usize, neutral: &NeutralRef) -> Result<TermRef, NbeE
 pub fn quote(depth: usize, value: &ValueRef) -> Result<TermRef, NbeError> {
     match value.as_ref() {
         Value::Universe(level) => Ok(Rc::new(Term::Universe(*level))),
-        Value::Neutral(neutral) => quote_neutral(depth, &neutral),
+        Value::Neutral(neutral) => quote_neutral(depth, neutral),
 
         Value::Lambda(closure) => {
             let new_neutral = Rc::new(Value::Neutral(Rc::new(Neutral::Variable(Level(depth)))));
