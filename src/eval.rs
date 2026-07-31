@@ -17,11 +17,7 @@ pub enum EvalError {
 
 pub fn apply(function: &ValueRef, argument: ValueRef) -> Result<ValueRef, EvalError> {
     match function.as_ref() {
-        Value::Lambda(closure) => {
-            let mut extended_env = closure.environment.clone();
-            extended_env.push(argument);
-            eval(&closure.body, &extended_env)
-        }
+        Value::Lambda(closure) => instantiate(closure, argument),
 
         Value::Neutral(neutral_func) => {
             Ok(Rc::new(Value::Neutral(Rc::new(Neutral::Application {
@@ -63,6 +59,12 @@ pub fn eval(term: &Term, environment: &Environment) -> Result<ValueRef, EvalErro
 
         Term::Annotation { term, ty: _ } => eval(term, environment),
     }
+}
+
+pub fn instantiate(closure: &Closure, argument: ValueRef) -> Result<ValueRef, EvalError> {
+    let mut extended_env = closure.environment.clone();
+    extended_env.push(argument);
+    eval(&closure.body, &extended_env)
 }
 
 #[cfg(test)]
