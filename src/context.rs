@@ -16,6 +16,10 @@ impl Context {
         self.types.len()
     }
 
+    pub fn environment(&self) -> &Environment {
+        &self.environment
+    }
+
     pub fn lookup_type(&self, index: Index) -> Option<ValueRef> {
         let position = self.depth().checked_sub(index.0)?.checked_sub(1)?;
         self.types.get(position).cloned()
