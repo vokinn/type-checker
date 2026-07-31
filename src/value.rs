@@ -15,6 +15,12 @@ pub struct Closure {
     pub(crate) body: TermRef,
 }
 
+impl Closure {
+    pub fn new(environment: Environment, body: TermRef) -> Self {
+        Self { environment, body }
+    }
+}
+
 #[derive(Clone, Debug)]
 pub enum Neutral {
     Variable(Level),
@@ -28,9 +34,7 @@ pub enum Neutral {
 #[derive(Clone, Debug)]
 pub enum Value {
     Universe(UniverseLevel),
-
     Pi { domain: ValueRef, codomain: Closure },
-
     Lambda(Closure),
     Neutral(NeutralRef),
 }
@@ -43,5 +47,9 @@ impl Environment {
     pub fn lookup(&self, index: Index) -> Option<ValueRef> {
         let position = self.values.len().checked_sub(index.0)?.checked_sub(1)?;
         self.values.get(position).cloned()
+    }
+
+    pub fn push(&mut self, value: ValueRef) {
+        self.values.push(value);
     }
 }
