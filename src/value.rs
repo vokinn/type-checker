@@ -45,7 +45,7 @@ impl Environment {
     }
 
     pub fn lookup(&self, index: Index) -> Option<ValueRef> {
-        let position = self.values.len().checked_sub(index.0)?.checked_sub(1)?;
+        let position = self.depth().checked_sub(index.0)?.checked_sub(1)?;
         self.values.get(position).cloned()
     }
 
